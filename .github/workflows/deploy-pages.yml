@@ -1,0 +1,68 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static website
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_SITE_URL: https://simarchauhan.github.io/mandeep-edmonton-real-estate
+          NEXT_PUBLIC_ASSET_BASE: /mandeep-edmonton-real-estate
+        run: npm run build
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p dist/pages
+          cp dist/client/index.html dist/pages/index.html
+          cp dist/client/index.rsc dist/pages/index.rsc
+          cp dist/client/edmonton-river-valley.jpg dist/pages/edmonton-river-valley.jpg
+          cp dist/client/mandip-profile.jpg dist/pages/mandip-profile.jpg
+          cp dist/client/og.png dist/pages/og.png
+          cp -R dist/client/mandeep-edmonton-real-estate/_next dist/pages/_next
+          touch dist/pages/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pages
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
