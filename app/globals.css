@@ -74,7 +74,6 @@ button, input, select, textarea { font: inherit; }
 .hero-image {
   position: absolute;
   inset: 0;
-  background-image: url("/edmonton-river-valley.jpg");
   background-size: cover;
   background-position: center 49%;
   filter: saturate(.72) contrast(1.06);
@@ -154,7 +153,7 @@ em { color: var(--gold-light); font-weight: 400; }
 .service-card a span { color: var(--gold); font-size: 17px; }
 
 .quote-section { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; background: var(--ink); color: white; }
-.quote-photo { background: linear-gradient(rgba(8,8,7,.06), rgba(8,8,7,.36)), url("/edmonton-river-valley.jpg") center / cover; filter: saturate(.55) contrast(1.05); }
+.quote-photo { background-position: center; background-size: cover; filter: saturate(.55) contrast(1.05); }
 .quote-panel { padding: 100px 9vw 90px 8vw; display: flex; flex-direction: column; justify-content: center; }
 .quote-mark { color: var(--gold); font-family: Georgia, serif; font-size: 66px; line-height: .5; }
 .quote-panel blockquote { margin: 42px 0 50px; max-width: 590px; font-family: Georgia, serif; font-size: clamp(38px, 4vw, 60px); letter-spacing: -.04em; line-height: 1.12; }
